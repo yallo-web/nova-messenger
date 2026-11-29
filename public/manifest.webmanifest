@@ -1,0 +1,17 @@
+{
+  "name": "NOVA MESSENGER",
+  "short_name": "NOVA",
+  "description": "Полноценный мессенджер с Firebase, WebRTC звонками, демонстрацией экрана, GIF, QR-кодами и передачей файлов до 2 ГБ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0B10",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "/icons/nova-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

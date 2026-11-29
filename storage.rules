@@ -1,0 +1,37 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isChatMember(chatId) {
+      return isSignedIn() &&
+        firestore.exists(/databases/(default)/documents/chats/$(chatId)/members/$(request.auth.uid));
+    }
+
+    // Chat attachments up to 2 GB (2,147,483,648 bytes)
+    match /chats/{chatId}/files/{fileId}/{fileName} {
+      allow read: if isChatMember(chatId);
+      allow write: if isChatMember(chatId)
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 2147483648;
+      allow delete: if isChatMember(chatId);
+    }
+
+    // User profile avatars up to 10 MB
+    match /users/{uid}/avatar/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource != null
+        && request.resource.size <= 10485760
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

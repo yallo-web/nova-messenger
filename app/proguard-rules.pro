@@ -1,0 +1,3 @@
+-keep class org.webrtc.** { *; }
+-keep class com.nova.messenger.data.models.** { *; }
+-dontwarn org.webrtc.**

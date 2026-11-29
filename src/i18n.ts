@@ -1,0 +1,101 @@
+import { LanguageCode } from './utils/novaCore';
+
+export const LANGUAGE_LABELS: Record<LanguageCode, string> = {
+  ru: 'Русский',
+  en: 'English',
+  it: 'Italiano',
+  es: 'Español',
+  de: 'Deutsch',
+  fr: 'Français',
+  uk: 'Українська',
+};
+
+const RU = {
+  appName: 'NOVA MESSENGER',
+  tagline: 'Защищённые чаты, WebRTC-звонки, демонстрация экрана и передача файлов до 2 ГБ',
+  signInGoogle: 'Войти через Google',
+  demoMode: 'Открыть демо-режим',
+  tabChats: 'Чаты',
+  tabContacts: 'Контакты',
+  tabCalls: 'Звонки',
+  tabGroups: 'Группы',
+  tabSettings: 'Настройки',
+  searchPlaceholder: 'Поиск чатов, NOVA ID, сообщений, файлов...',
+  newChat: 'Новый чат',
+  myQr: 'Мой QR-код',
+  scanQr: 'Сканировать QR',
+  filterAll: 'Все',
+  filterUnread: 'Непрочитанные',
+  filterDirect: 'Личные',
+  filterGroup: 'Группы',
+  filterSaved: 'Избранное',
+  filterFiles: 'Файлы',
+  filterArchived: 'Архив',
+  messagePlaceholder: 'Написать сообщение... (Enter — отправить, Shift+Enter — перенос)',
+  send: 'Отправить',
+  attachFile: 'Файл до 2 ГБ',
+  gifPanel: 'GIF',
+  voiceRecord: 'Голосовое',
+  videoCall: 'Видеозвонок',
+  audioCall: 'Аудиозвонок',
+  shareScreen: 'Поделиться экраном',
+  stopScreenShare: 'Остановить показ экрана',
+  mediaAndFiles: 'Медиа и файлы',
+  online: 'в сети',
+  offline: 'не в сети',
+  savedMessages: 'Избранное',
+  adminPanel: 'Панель администратора',
+  logout: 'Выйти',
+};
+
+const EN: typeof RU = {
+  appName: 'NOVA MESSENGER',
+  tagline: 'Encrypted chats, WebRTC calls, screen sharing, and file transfers up to 2 GB',
+  signInGoogle: 'Sign in with Google',
+  demoMode: 'Open Preview Mode',
+  tabChats: 'Chats',
+  tabContacts: 'Contacts',
+  tabCalls: 'Calls',
+  tabGroups: 'Groups',
+  tabSettings: 'Settings',
+  searchPlaceholder: 'Search chats, NOVA ID, messages, files...',
+  newChat: 'New Chat',
+  myQr: 'My QR Code',
+  scanQr: 'Scan QR',
+  filterAll: 'All',
+  filterUnread: 'Unread',
+  filterDirect: 'Direct',
+  filterGroup: 'Groups',
+  filterSaved: 'Saved',
+  filterFiles: 'Files',
+  filterArchived: 'Archived',
+  messagePlaceholder: 'Write a message... (Enter to send, Shift+Enter for newline)',
+  send: 'Send',
+  attachFile: 'File up to 2 GB',
+  gifPanel: 'GIF',
+  voiceRecord: 'Voice',
+  videoCall: 'Video Call',
+  audioCall: 'Audio Call',
+  shareScreen: 'Share Screen',
+  stopScreenShare: 'Stop Sharing',
+  mediaAndFiles: 'Media & Files',
+  online: 'online',
+  offline: 'offline',
+  savedMessages: 'Saved Messages',
+  adminPanel: 'Admin Panel',
+  logout: 'Sign Out',
+};
+
+const EXTRA: Record<Exclude<LanguageCode, 'ru' | 'en'>, Partial<typeof RU>> = {
+  it: { tabChats: 'Chat', tabContacts: 'Contatti', tabCalls: 'Chiamate', tabGroups: 'Gruppi', tabSettings: 'Impostazioni', signInGoogle: 'Accedi con Google', send: 'Invia', online: 'online' },
+  es: { tabChats: 'Chats', tabContacts: 'Contactos', tabCalls: 'Llamadas', tabGroups: 'Grupos', tabSettings: 'Ajustes', signInGoogle: 'Iniciar con Google', send: 'Enviar', online: 'en línea' },
+  de: { tabChats: 'Chats', tabContacts: 'Kontakte', tabCalls: 'Anrufe', tabGroups: 'Gruppen', tabSettings: 'Einstellungen', signInGoogle: 'Mit Google anmelden', send: 'Senden', online: 'online' },
+  fr: { tabChats: 'Discussions', tabContacts: 'Contacts', tabCalls: 'Appels', tabGroups: 'Groupes', tabSettings: 'Paramètres', signInGoogle: 'Se connecter avec Google', send: 'Envoyer', online: 'en ligne' },
+  uk: { tabChats: 'Чати', tabContacts: 'Контакти', tabCalls: 'Дзвінки', tabGroups: 'Групи', tabSettings: 'Налаштування', signInGoogle: 'Увійти через Google', send: 'Надіслати', online: 'у мережі' },
+};
+
+export function t(lang: LanguageCode): typeof RU {
+  if (lang === 'ru') return RU;
+  if (lang === 'en') return EN;
+  return { ...EN, ...EXTRA[lang] };
+}

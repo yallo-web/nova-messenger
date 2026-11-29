@@ -1,0 +1,6 @@
+{
+  "name": "NOVA MESSENGER",
+  "description": "Полноценный мессенджер NOVA с Firebase, Google Auth, WebRTC видеозвонками, демонстрацией экрана, GIF, QR-кодами и передачей файлов до 2 ГБ.",
+  "requestFramePermissions": ["camera", "microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
