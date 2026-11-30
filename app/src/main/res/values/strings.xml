@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">NOVA MESSENGER</string>
-    <string name="default_web_client_id">REPLACE_WITH_FIREBASE_OAUTH_WEB_CLIENT_ID</string>
     <string name="screen_share_channel_name">Демонстрация экрана</string>
     <string name="messages_channel_name">Сообщения</string>
     <string name="calls_channel_name">Входящие звонки</string>

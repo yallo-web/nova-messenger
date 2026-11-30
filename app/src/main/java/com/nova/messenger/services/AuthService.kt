@@ -9,7 +9,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
-import com.nova.messenger.R
 import kotlinx.coroutines.tasks.await
 import java.security.MessageDigest
 
@@ -20,10 +19,16 @@ class AuthService(
     fun currentUid(): String? = auth.currentUser?.uid
 
     suspend fun signInWithGoogle(activityContext: Context): Result<String> = runCatching {
+        val webClientResId = activityContext.resources.getIdentifier(
+            "default_web_client_id",
+            "string",
+            activityContext.packageName
+        )
+        require(webClientResId != 0) { "Google Sign-In not configured in google-services.json" }
         val credentialManager = CredentialManager.create(activityContext)
         val googleIdOption = GetGoogleIdOption.Builder()
             .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(activityContext.getString(R.string.default_web_client_id))
+            .setServerClientId(activityContext.getString(webClientResId))
             .build()
 
         val request = GetCredentialRequest.Builder()

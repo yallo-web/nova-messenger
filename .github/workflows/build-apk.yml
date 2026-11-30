@@ -29,22 +29,36 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: 'gradle'
 
       - name: Setup Android SDK (API 35)
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
 
       - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+          validate-wrappers: false
+
+      - name: Verify Gradle Binary
+        run: |
+          if command -v gradle >/dev/null 2>&1; then
+            echo "Gradle found at $(command -v gradle)"
+            gradle --version
+          else
+            echo "Gradle not in PATH, installing Gradle 8.9..."
+            curl -fsSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle-8.9.zip
+            unzip -q /tmp/gradle-8.9.zip -d /tmp/gradle-dist
+            echo "/tmp/gradle-dist/gradle-8.9/bin" >> "$GITHUB_PATH"
+          fi
 
       - name: Prepare Firebase google-services.json
         env:
@@ -52,9 +66,11 @@ jobs:
         run: |
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             echo "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
+            echo "ENABLE_CRASHLYTICS_UPLOAD=true" >> "$GITHUB_ENV"
             echo "Restored app/google-services.json from GitHub Secret."
           elif [ ! -f app/google-services.json ]; then
             cp app/google-services.json.example app/google-services.json
+            echo "ENABLE_CRASHLYTICS_UPLOAD=false" >> "$GITHUB_ENV"
             echo "Using app/google-services.json.example for CI build."
           fi
 
@@ -63,7 +79,7 @@ jobs:
         run: |
           gradle assembleDebug --no-daemon --stacktrace
           mkdir -p artifacts/apk
-          cp app/build/outputs/apk/debug/app-debug.apk artifacts/apk/NOVA-Messenger-debug.apk
+          cp app/build/outputs/apk/debug/*.apk artifacts/apk/NOVA-Messenger-debug.apk
 
       - name: Build Release APK & AAB
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_variant == 'both' || inputs.build_variant == 'release' }}
@@ -92,7 +108,7 @@ jobs:
 
       - name: Upload APK Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: nova-messenger-apk
           path: artifacts/apk/*.apk
@@ -101,7 +117,7 @@ jobs:
 
       - name: Upload Play Store AAB Artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: nova-messenger-aab
           path: artifacts/aab/*.aab
@@ -111,10 +127,10 @@ jobs:
       - name: Write Build Summary
         if: always()
         run: |
-          {
-            echo "## NOVA MESSENGER Android Build"
-            echo ""
-            echo "Скачайте готовый APK из раздела **Artifacts** ниже (`nova-messenger-apk`)."
-            echo ""
-            ls -lh artifacts/apk artifacts/aab 2>/dev/null || true
-          } >> "$GITHUB_STEP_SUMMARY"
+          cat <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          ## NOVA MESSENGER Android Build
+
+          Скачайте готовый APK из раздела **Artifacts** ниже (`nova-messenger-apk`).
+          - Для установки на телефон без настройки подписи используйте `NOVA-Messenger-debug.apk`.
+          EOF
+          ls -lh artifacts/apk artifacts/aab >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
